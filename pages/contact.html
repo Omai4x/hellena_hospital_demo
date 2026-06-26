@@ -61,14 +61,15 @@
                 <span>RC: 9186581</span>
               </div>
             </div>
-            <a href="https://www.google.com/maps/dir/?api=1&destination=60B+Gas+Line+Ohuru+Isimiri+Ogbor-Hill+Aba+Abia+State+Nigeria" target="_blank" rel="noopener noreferrer" class="ci-directions-btn">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=60B+Gas+Line+Ohuru+Isimiri+Ogbor-Hill+Aba+Abia+State+Nigeria"
+              target="_blank" rel="noopener noreferrer" class="ci-directions-btn">
               <i class="fas fa-diamond-turn-right"></i> Get Directions on Google Maps
             </a>
           </div>
 
           <!-- Emergency -->
           <div class="ci-emg-box">
-            <strong><i class="fas fa-bell"></i> For Emergencies — Call Immediately</strong>
+            <strong><i class="fas fa-bell"></i> For Emergencies, Call Immediately</strong>
             <span>Our team is on duty 24/7 without interruption.</span>
             <div class="ci-emg-nums">
               <a href="tel:+2349164474223"><i class="fas fa-phone"></i> +234 916 447 4223</a>
@@ -77,38 +78,115 @@
           </div>
         </div>
 
-        <!-- Appointment form -->
-        <div class="appt-form">
-          <h3>Book an Appointment</h3>
-          <p>Fill in your details and we will confirm your appointment shortly.</p>
-          <div class="form-row">
-            <div class="form-group"><label>First Name</label><input type="text" placeholder="First name"></div>
-            <div class="form-group"><label>Last Name</label><input type="text" placeholder="Last name"></div>
-          </div>
-          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+234..."></div>
-          <div class="form-group"><label>Preferred Date</label><input type="date"></div>
-          <div class="form-group">
-            <label>Service Required</label>
-            <select>
-              <option value="">Select a service…</option>
-              <option>General Consultation</option>
-              <option>Surgery</option>
-              <option>Paediatric Care</option>
-              <option>Immunization</option>
-              <option>Family Planning</option>
-              <option>HIV/AIDS Counseling</option>
-              <option>Laboratory Tests</option>
-              <option>ANC / Antenatal Care</option>
-              <option>Delivery</option>
-              <option>Malnutrition Treatment</option>
-              <option>Geriatric Care</option>
-              <option>Emergency</option>
-            </select>
-          </div>
-          <div class="form-group"><label>Additional Notes</label><textarea placeholder="Describe your symptoms or reason for visit…"></textarea></div>
-          <button class="form-submit" onclick="this.textContent='✓ Request Sent — We will call you shortly';this.style.background='#2e7d32';this.disabled=true;">Submit Appointment Request</button>
-        </div>
+        <!-- Appointment form / Success section wrapper -->
+        <div class="appt-form" id="appt-form-wrapper">
 
+          <!-- FORM (shown by default, hidden on success) -->
+          <div id="appt-form-container">
+            <h3>Book an Appointment</h3>
+            <p>Fill in your details and we will confirm your appointment shortly.</p>
+
+            <!-- Status message -->
+            <div id="form-status-message"
+              style="display:none;padding:1rem;margin-bottom:1rem;border-radius:2px;font-size:0.9rem;"></div>
+
+            <form id="appointment-form" method="POST" action="./send-appointment.php">
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>First Name</label>
+                  <input type="text" name="first_name" placeholder="First name" required>
+                </div>
+                <div class="form-group">
+                  <label>Last Name</label>
+                  <input type="text" name="last_name" placeholder="Last name" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="your@email.com" required>
+              </div>
+
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" name="phone" placeholder="+234..." required>
+              </div>
+
+              <div class="form-group">
+                <label>Preferred Date</label>
+                <input type="date" name="appointment_date" required>
+              </div>
+
+              <div class="form-group">
+                <label>Service Required</label>
+                <select name="service" required>
+                  <option value="">Select a service…</option>
+                  <option>General Consultation</option>
+                  <option>Surgery</option>
+                  <option>Paediatric Care</option>
+                  <option>Immunization</option>
+                  <option>Family Planning</option>
+                  <option>HIV/AIDS Counseling</option>
+                  <option>Laboratory Tests</option>
+                  <option>ANC / Antenatal Care</option>
+                  <option>Delivery</option>
+                  <option>Malnutrition Treatment</option>
+                  <option>Geriatric Care</option>
+                  <option>Emergency</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Additional Notes</label>
+                <textarea name="notes" placeholder="Describe your symptoms or reason for visit…"></textarea>
+              </div>
+
+              <button type="submit" id="form-submit-btn" class="form-submit">
+                Submit Appointment Request
+              </button>
+
+            </form>
+          </div>
+
+          <!-- SUCCESS SECTION (hidden by default, shown on success) -->
+          <div id="appt-success-container" style="display:none;">
+            <div class="appt-success-box">
+              <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+              </div>
+              <h3>Your Appointment Has Been Sent!</h3>
+              <p>Thank you for choosing Hellena Hospital.</p>
+
+              <div class="success-details">
+                <p>We have received your appointment request and will contact you shortly to confirm.</p>
+                <p><strong>What happens next?</strong></p>
+                <ul>
+                  <li>Our team will review your request within <strong>24 hours</strong></li>
+                  <li>You'll receive a confirmation call or SMS to the number provided</li>
+                  <li>If you need urgent assistance, call us immediately</li>
+                </ul>
+              </div>
+
+              <div class="success-contact">
+                <p><strong>For urgent cases, call:</strong></p>
+                <div class="urgent-numbers">
+                  <a href="tel:+2349164474223" class="urgent-btn">
+                    <i class="fas fa-phone"></i> +234 916 447 4223
+                  </a>
+                  <a href="tel:+2348026269356" class="urgent-btn">
+                    <i class="fas fa-phone"></i> +234 802 626 9356
+                  </a>
+                </div>
+              </div>
+
+              <button class="form-submit" onclick="resetAppointmentForm()">
+                <i class="fas fa-arrow-left"></i> Book Another Appointment
+              </button>
+            </div>
+          </div>
+
+        </div>
       </div>
     </div>
   </section>
@@ -124,10 +202,12 @@
           <p class="map-sub">60B Gas Line, Ohuru Isimiri, Before Malting-Plant, Ogbor-Hill, Aba, Abia State</p>
         </div>
         <div class="map-header-actions">
-          <a href="https://www.google.com/maps/dir/?api=1&destination=60B+Gas+Line+Ohuru+Isimiri+Ogbor-Hill+Aba+Abia+State+Nigeria&travelmode=driving" target="_blank" rel="noopener noreferrer" class="btn-gold">
+          <a href="https://www.google.com/maps/dir/?api=1&destination=60B+Gas+Line+Ohuru+Isimiri+Ogbor-Hill+Aba+Abia+State+Nigeria&travelmode=driving"
+            target="_blank" rel="noopener noreferrer" class="btn-gold">
             <i class="fas fa-diamond-turn-right"></i> Get Directions
           </a>
-          <a href="https://maps.google.com/?q=Ogbor-Hill+Aba+Abia+State+Nigeria" target="_blank" rel="noopener noreferrer" class="btn-ol-dark">
+          <a href="https://maps.google.com/?q=Ogbor-Hill+Aba+Abia+State+Nigeria" target="_blank"
+            rel="noopener noreferrer" class="btn-ol-dark">
             <i class="fas fa-up-right-from-square"></i> Open in Maps
           </a>
         </div>
@@ -138,14 +218,9 @@
 
         <!-- Google Maps iframe (no API key) -->
         <div class="map-frame-wrap">
-          <iframe
-            id="hellena-map-frame"
-            class="map-frame"
-            allowfullscreen
-            referrerpolicy="no-referrer-when-downgrade"
+          <iframe id="hellena-map-frame" class="map-frame" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
             src="https://maps.google.com/maps?q=Ogbor-Hill,+Aba,+Abia+State,+Nigeria&t=&z=15&ie=UTF8&iwloc=&output=embed"
-            title="Hellena Hospital — Ogbor-Hill, Aba, Abia State, Nigeria"
-          ></iframe>
+            title="Hellena Hospital, Ogbor-Hill, Aba, Abia State, Nigeria"></iframe>
           <div class="map-pin-badge">
             <i class="fas fa-location-dot"></i>
             <span>Hellena Hospital</span>
@@ -156,15 +231,23 @@
         <div class="map-travel-panel">
           <h4><i class="fas fa-car"></i> How to Reach Us</h4>
 
-<div class="travel-content" id="tc-car">
-            <div class="travel-step"><span class="ts-num">1</span><p>Head towards <strong>Ogbor-Hill axis</strong> from Aba town centre via Aba-Owerri Road.</p></div>
-            <div class="travel-step"><span class="ts-num">2</span><p>Turn onto <strong>Gas Line Road</strong> — landmark: before the Malting-Plant on the right.</p></div>
-            <div class="travel-step"><span class="ts-num">3</span><p>Hellena Hospital is at <strong>60B, Ohuru Isimiri</strong> — look for the red signboard.</p></div>
-            <div class="travel-landmark"><i class="fas fa-map-pin"></i><span>Before Malting-Plant, Ogbor-Hill</span></div>
+          <div class="travel-content" id="tc-car">
+            <div class="travel-step"><span class="ts-num">1</span>
+              <p>Head towards <strong>Ogbor-Hill axis</strong> from Aba town centre via Aba-Owerri Road.</p>
+            </div>
+            <div class="travel-step"><span class="ts-num">2</span>
+              <p>Turn onto <strong>Gas Line Road</strong>, landmark: before the Malting-Plant on the right.</p>
+            </div>
+            <div class="travel-step"><span class="ts-num">3</span>
+              <p>Hellena Hospital is at <strong>60B, Ohuru Isimiri</strong>, look for the red signboard.</p>
+            </div>
+            <div class="travel-landmark"><i class="fas fa-map-pin"></i><span>Before Malting-Plant, Ogbor-Hill</span>
+            </div>
           </div>
 
           <div class="travel-ctas">
-            <a href="https://www.google.com/maps/dir/?api=1&destination=60B+Gas+Line+Ohuru+Isimiri+Ogbor-Hill+Aba+Abia+State+Nigeria&travelmode=driving" target="_blank" rel="noopener noreferrer" class="travel-dir-btn">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=60B+Gas+Line+Ohuru+Isimiri+Ogbor-Hill+Aba+Abia+State+Nigeria&travelmode=driving"
+              target="_blank" rel="noopener noreferrer" class="travel-dir-btn">
               <i class="fas fa-diamond-turn-right"></i> Open Google Maps
             </a>
             <a href="tel:+2349164474223" class="travel-call-btn">
@@ -177,11 +260,13 @@
 
       <!-- Landmarks strip -->
       <div class="map-landmarks">
-        <div class="ml-item"><i class="fas fa-industry"></i><span>Malting-Plant</span><small>Nearby landmark</small></div>
+        <div class="ml-item"><i class="fas fa-industry"></i><span>Malting-Plant</span><small>Nearby landmark</small>
+        </div>
         <div class="ml-item"><i class="fas fa-road"></i><span>Gas Line Road</span><small>Street</small></div>
         <div class="ml-item"><i class="fas fa-map-pin"></i><span>Ohuru Isimiri</span><small>Area</small></div>
         <div class="ml-item"><i class="fas fa-city"></i><span>Ogbor-Hill</span><small>District</small></div>
-        <div class="ml-item"><i class="fas fa-location-dot"></i><span>Aba, Abia State</span><small>City / State</small></div>
+        <div class="ml-item"><i class="fas fa-location-dot"></i><span>Aba, Abia State</span><small>City / State</small>
+        </div>
       </div>
 
     </div>
@@ -191,80 +276,602 @@
 
 <!-- Contact page scoped styles -->
 <style>
-.ci-directions-btn{display:flex;align-items:center;justify-content:center;gap:.55rem;margin-top:1.4rem;padding:.85rem 1.2rem;border-radius:2px;background:var(--gold);color:var(--deep);font-size:.82rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;transition:background .25s,transform .2s}
-.ci-directions-btn:hover{background:#dba228;transform:translateY(-2px)}
-.ci-emg-box{background:rgba(139,0,0,0.08);border:1px solid rgba(139,0,0,0.22);border-radius:2px;padding:1.4rem;margin-top:1.4rem;text-align:center}
-.ci-emg-box strong{color:var(--crimson);font-size:.97rem;display:block;margin-bottom:.3rem}
-.ci-emg-box span{font-size:.85rem;color:var(--muted);display:block;margin-bottom:.75rem}
-.ci-emg-nums{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
-.ci-emg-nums a{display:inline-flex;align-items:center;gap:.4rem;background:var(--crimson);color:#fff;text-decoration:none;padding:.55rem 1rem;border-radius:2px;font-size:.82rem;font-weight:700;transition:background .2s}
-.ci-emg-nums a:hover{background:var(--crimson-light)}
+  .ci-directions-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    margin-top: 1.4rem;
+    padding: .85rem 1.2rem;
+    border-radius: 2px;
+    background: var(--gold);
+    color: var(--deep);
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background .25s, transform .2s
+  }
 
-/* Map section */
-.map-section{background:var(--cream);padding:5rem 0}
-.map-header{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-bottom:2.5rem;flex-wrap:wrap}
-.map-sub{color:var(--muted);font-size:.9rem;margin-top:.5rem;line-height:1.7}
-.map-header-actions{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
-.map-header-actions a{display:inline-flex;align-items:center;gap:.45rem;font-size:.78rem;padding:.65rem 1.2rem}
+  .ci-directions-btn:hover {
+    background: #dba228;
+    transform: translateY(-2px)
+  }
 
-/* Map + panel */
-.map-wrapper{display:grid;grid-template-columns:1fr 340px;border-radius:4px;overflow:hidden;box-shadow:0 12px 48px rgba(26,10,10,0.12);border:1px solid var(--border)}
-.map-frame-wrap{position:relative;min-height:480px}
-.map-frame{width:100%;height:100%;min-height:480px;border:0;display:block}
-.map-pin-badge{position:absolute;top:16px;left:16px;background:var(--crimson);color:#fff;padding:.5rem .9rem;border-radius:3px;font-size:.78rem;font-weight:700;display:flex;align-items:center;gap:.4rem;box-shadow:0 4px 14px rgba(139,0,0,0.45);pointer-events:none;letter-spacing:.04em}
+  .ci-emg-box {
+    background: rgba(139, 0, 0, 0.08);
+    border: 1px solid rgba(139, 0, 0, 0.22);
+    border-radius: 2px;
+    padding: 1.4rem;
+    margin-top: 1.4rem;
+    text-align: center
+  }
 
-/* Travel panel */
-.map-travel-panel{background:var(--deep);padding:1.8rem;display:flex;flex-direction:column;gap:1rem}
-.map-travel-panel h4{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.05rem;display:flex;align-items:center;gap:.5rem}
-.travel-content{display:flex;flex-direction:column;gap:.75rem;flex:1}
-.travel-step{display:flex;gap:.75rem;align-items:flex-start}
-.ts-num{width:24px;height:24px;flex-shrink:0;background:var(--crimson);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;margin-top:.08rem}
-.travel-step p{color:rgba(255,255,255,0.65);font-size:.82rem;line-height:1.6}
-.travel-step p strong{color:#fff}
-.travel-landmark{display:flex;align-items:center;gap:.55rem;background:rgba(200,146,42,0.12);border:1px solid rgba(200,146,42,0.25);padding:.65rem .9rem;border-radius:2px;color:var(--gold);font-size:.78rem}
-.travel-ctas{display:flex;flex-direction:column;gap:.6rem;margin-top:auto;padding-top:.5rem}
-.travel-dir-btn,.travel-call-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem;border-radius:2px;font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;transition:all .25s}
-.travel-dir-btn{background:var(--gold);color:var(--deep)}
-.travel-dir-btn:hover{background:#dba228}
-.travel-call-btn{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:#fff}
-.travel-call-btn:hover{background:rgba(255,255,255,0.12);border-color:var(--gold);color:var(--gold)}
+  .ci-emg-box strong {
+    color: var(--crimson);
+    font-size: .97rem;
+    display: block;
+    margin-bottom: .3rem
+  }
 
-/* Landmarks strip */
-.map-landmarks{display:flex;margin-top:1.5rem;border:1px solid var(--border);border-radius:2px;overflow:hidden}
-.ml-item{flex:1;padding:1.1rem .8rem;text-align:center;background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:.35rem}
-.ml-item:last-child{border-right:none}
-.ml-item i{color:var(--crimson);font-size:1.2rem}
-.ml-item span{font-size:.8rem;font-weight:600;color:var(--deep)}
-.ml-item small{font-size:.68rem;color:var(--muted)}
+  .ci-emg-box span {
+    font-size: .85rem;
+    color: var(--muted);
+    display: block;
+    margin-bottom: .75rem
+  }
 
-/* Responsive */
-@media(max-width:960px){
-  .map-wrapper{grid-template-columns:1fr}
-  .map-frame-wrap{min-height:360px}
-  .map-frame{min-height:360px}
-  .map-travel-panel{flex-direction:row;flex-wrap:wrap;gap:1.2rem}
-  .map-travel-panel h4{width:100%}
-    .travel-ctas{flex-direction:row;width:100%}
-  .travel-dir-btn,.travel-call-btn{flex:1}
-}
-@media(max-width:640px){
-  .map-header{flex-direction:column;align-items:flex-start;gap:1.2rem}
-  .map-header-actions{width:100%}
-  .map-header-actions a{flex:1;justify-content:center}
-  .map-frame-wrap{min-height:260px}
-  .map-frame{min-height:260px}
-  .map-travel-panel{flex-direction:column}
-  .travel-ctas{flex-direction:column}
-  .map-landmarks{flex-wrap:wrap}
-  .ml-item{min-width:calc(33.33% - 1px);border-bottom:1px solid var(--border)}
-}
-@media(max-width:480px){
-  .map-landmarks{display:grid;grid-template-columns:1fr 1fr}
-  .ml-item{border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
-  .ml-item:nth-child(2n){border-right:none}
-  .ci-emg-nums{flex-direction:column}
-  .ci-emg-nums a{justify-content:center}
-  .map-frame-wrap{min-height:220px}
-  .map-frame{min-height:220px}
-}
+  .ci-emg-nums {
+    display: flex;
+    gap: .8rem;
+    justify-content: center;
+    flex-wrap: wrap
+  }
+
+  .ci-emg-nums a {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    background: var(--crimson);
+    color: #fff;
+    text-decoration: none;
+    padding: .55rem 1rem;
+    border-radius: 2px;
+    font-size: .82rem;
+    font-weight: 700;
+    transition: background .2s
+  }
+
+  .ci-emg-nums a:hover {
+    background: var(--crimson-light)
+  }
+
+  /* Map section */
+  .map-section {
+    background: var(--cream);
+    padding: 5rem 0
+  }
+
+  .map-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap
+  }
+
+  .map-sub {
+    color: var(--muted);
+    font-size: .9rem;
+    margin-top: .5rem;
+    line-height: 1.7
+  }
+
+  .map-header-actions {
+    display: flex;
+    gap: .8rem;
+    flex-wrap: wrap;
+    align-items: center
+  }
+
+  .map-header-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    font-size: .78rem;
+    padding: .65rem 1.2rem
+  }
+
+  /* Map + panel */
+  .map-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 12px 48px rgba(26, 10, 10, 0.12);
+    border: 1px solid var(--border)
+  }
+
+  .map-frame-wrap {
+    position: relative;
+    min-height: 480px
+  }
+
+  .map-frame {
+    width: 100%;
+    height: 100%;
+    min-height: 480px;
+    border: 0;
+    display: block
+  }
+
+  .map-pin-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: var(--crimson);
+    color: #fff;
+    padding: .5rem .9rem;
+    border-radius: 3px;
+    font-size: .78rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    box-shadow: 0 4px 14px rgba(139, 0, 0, 0.45);
+    pointer-events: none;
+    letter-spacing: .04em
+  }
+
+  /* Travel panel */
+  .map-travel-panel {
+    background: var(--deep);
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem
+  }
+
+  .map-travel-panel h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem
+  }
+
+  .travel-content {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    flex: 1
+  }
+
+  .travel-step {
+    display: flex;
+    gap: .75rem;
+    align-items: flex-start
+  }
+
+  .ts-num {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    background: var(--crimson);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .7rem;
+    font-weight: 700;
+    margin-top: .08rem
+  }
+
+  .travel-step p {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: .82rem;
+    line-height: 1.6
+  }
+
+  .travel-step p strong {
+    color: #fff
+  }
+
+  .travel-landmark {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    background: rgba(200, 146, 42, 0.12);
+    border: 1px solid rgba(200, 146, 42, 0.25);
+    padding: .65rem .9rem;
+    border-radius: 2px;
+    color: var(--gold);
+    font-size: .78rem
+  }
+
+  .travel-ctas {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+    margin-top: auto;
+    padding-top: .5rem
+  }
+
+  .travel-dir-btn,
+  .travel-call-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .8rem;
+    border-radius: 2px;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all .25s
+  }
+
+  .travel-dir-btn {
+    background: var(--gold);
+    color: var(--deep)
+  }
+
+  .travel-dir-btn:hover {
+    background: #dba228
+  }
+
+  .travel-call-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff
+  }
+
+  .travel-call-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--gold);
+    color: var(--gold)
+  }
+
+  /* Landmarks strip */
+  .map-landmarks {
+    display: flex;
+    margin-top: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden
+  }
+
+  .ml-item {
+    flex: 1;
+    padding: 1.1rem .8rem;
+    text-align: center;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .35rem
+  }
+
+  .ml-item:last-child {
+    border-right: none
+  }
+
+  .ml-item i {
+    color: var(--crimson);
+    font-size: 1.2rem
+  }
+
+  .ml-item span {
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--deep)
+  }
+
+  .ml-item small {
+    font-size: .68rem;
+    color: var(--muted)
+  }
+
+  /* Success Section Styles */
+  .appt-success-box {
+    background: linear-gradient(135deg, #f8fdf9 0%, #f0f9f3 100%);
+    border: 2px solid #2e7d32;
+    border-radius: 8px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    animation: slideUp .5s ease-out;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .success-icon {
+    margin-bottom: 1rem;
+  }
+
+  .success-icon i {
+    font-size: 3.5rem;
+    color: #2e7d32;
+  }
+
+  .appt-success-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--deep);
+    margin-bottom: 0.5rem;
+  }
+
+  .appt-success-box>p:first-of-type {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .success-details {
+    text-align: left;
+    background: rgba(46, 125, 50, 0.05);
+    border-left: 4px solid #2e7d32;
+    padding: 1.2rem;
+    margin: 1.5rem 0;
+    border-radius: 4px;
+  }
+
+  .success-details p {
+    color: var(--deep);
+    margin-bottom: 0.8rem;
+    font-size: 0.95rem;
+  }
+
+  .success-details p strong {
+    color: #2e7d32;
+  }
+
+  .success-details ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 0.8rem;
+  }
+
+  .success-details li {
+    color: var(--deep);
+    margin-bottom: 0.6rem;
+    padding-left: 1.5rem;
+    position: relative;
+    font-size: 0.95rem;
+  }
+
+  .success-details li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #2e7d32;
+    font-weight: bold;
+  }
+
+  .success-contact {
+    margin: 1.5rem 0;
+  }
+
+  .success-contact p {
+    color: var(--deep);
+    margin-bottom: 0.8rem;
+    font-size: 0.95rem;
+  }
+
+  .urgent-numbers {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .urgent-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--crimson);
+    color: #fff;
+    padding: 0.55rem 1rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    transition: all 0.25s;
+  }
+
+  .urgent-btn:hover {
+    background: var(--crimson-light);
+    transform: translateY(-2px);
+  }
+
+  #appt-form-wrapper .form-submit {
+    background: var(--crimson);
+    color: #fff;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0 auto;
+  }
+
+  #appt-form-wrapper .form-submit:hover:not(:disabled) {
+    background: var(--crimson-light);
+    transform: translateY(-2px);
+  }
+
+  #appt-form-wrapper .form-submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  /* Responsive */
+  @media(max-width:640px) {
+    .appt-success-box {
+      padding: 1.5rem 1rem;
+    }
+
+    .appt-success-box h3 {
+      font-size: 1.4rem;
+    }
+
+    .success-icon i {
+      font-size: 2.8rem;
+    }
+
+    .urgent-numbers {
+      flex-direction: column;
+    }
+
+    .urgent-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  @media(max-width:480px) {
+    .success-details {
+      padding: 1rem;
+    }
+
+    .success-details li {
+      padding-left: 1.2rem;
+    }
+  }
+
+  /* Responsive for Maps section */
+  @media(max-width:960px) {
+    .map-wrapper {
+      grid-template-columns: 1fr
+    }
+
+    .map-frame-wrap {
+      min-height: 360px
+    }
+
+    .map-frame {
+      min-height: 360px
+    }
+
+    .map-travel-panel {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 1.2rem
+    }
+
+    .map-travel-panel h4 {
+      width: 100%
+    }
+
+    .travel-ctas {
+      flex-direction: row;
+      width: 100%
+    }
+
+    .travel-dir-btn,
+    .travel-call-btn {
+      flex: 1
+    }
+  }
+
+  @media(max-width:640px) {
+    .map-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.2rem
+    }
+
+    .map-header-actions {
+      width: 100%
+    }
+
+    .map-header-actions a {
+      flex: 1;
+      justify-content: center
+    }
+
+    .map-frame-wrap {
+      min-height: 260px
+    }
+
+    .map-frame {
+      min-height: 260px
+    }
+
+    .map-travel-panel {
+      flex-direction: column
+    }
+
+    .travel-ctas {
+      flex-direction: column
+    }
+
+    .map-landmarks {
+      flex-wrap: wrap
+    }
+
+    .ml-item {
+      min-width: calc(33.33% - 1px);
+      border-bottom: 1px solid var(--border)
+    }
+  }
+
+  @media(max-width:480px) {
+    .map-landmarks {
+      display: grid;
+      grid-template-columns: 1fr 1fr
+    }
+
+    .ml-item {
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border)
+    }
+
+    .ml-item:nth-child(2n) {
+      border-right: none
+    }
+
+    .ci-emg-nums {
+      flex-direction: column
+    }
+
+    .ci-emg-nums a {
+      justify-content: center
+    }
+
+    .map-frame-wrap {
+      min-height: 220px
+    }
+
+    .map-frame {
+      min-height: 220px
+    }
+  }
 </style>

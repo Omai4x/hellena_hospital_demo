@@ -22,12 +22,12 @@ function showPage(id) {
    Uses .open class on both the button and the wrapper.
    Completely safe on mobile: no hover events involved. */
 (function () {
-  var burger  = null;
+  var burger = null;
   var wrapper = null;
   var overlay = null;
 
   function init() {
-    burger  = document.getElementById('nav-burger');
+    burger = document.getElementById('nav-burger');
     wrapper = document.getElementById('nav-menu-wrapper');
 
     // Create overlay backdrop for mobile
@@ -99,9 +99,9 @@ function showPage(id) {
   }
 
   // Expose globals needed by inline onclick handlers
-  window.toggleMenu  = toggleMenu;
-  window.openMenu    = openMenu;
-  window.closeMenu   = closeMenu;
+  window.toggleMenu = toggleMenu;
+  window.openMenu = openMenu;
+  window.closeMenu = closeMenu;
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
@@ -140,7 +140,7 @@ function showPage(id) {
 
 /* ── Accordion (Patient Info) ── */
 function ta(hd) {
-  var bd   = hd.nextElementSibling;
+  var bd = hd.nextElementSibling;
   var open = hd.classList.contains('open');
   document.querySelectorAll('.acc-hd').forEach(function (h) {
     h.classList.remove('open');
@@ -164,3 +164,88 @@ function switchTab(btn, tabId) {
   var tab = document.getElementById(tabId);
   if (tab) tab.classList.add('active');
 }
+
+
+/* ── Reset Appointment Form ── */
+function resetAppointmentForm() {
+  const formContainer = document.getElementById('appt-form-container');
+  const successContainer = document.getElementById('appt-success-container');
+  const form = document.getElementById('appointment-form');
+
+  // Hide success, show form
+  if (successContainer) successContainer.style.display = 'none';
+  if (formContainer) formContainer.style.display = 'block';
+
+  // Reset form
+  if (form) form.reset();
+
+  // Scroll to form
+  document.getElementById('appt-form-wrapper')?.scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ── AJAX Appointment Form Submission ── */
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("appointment-form");
+  const btn = document.getElementById("form-submit-btn");
+  const status = document.getElementById("form-status-message");
+
+  if (form) {
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Sending Request...";
+      btn.style.opacity = "0.7";
+
+      if (status) status.style.display = "none";
+
+      const data = new FormData(form);
+
+      try {
+        const response = await fetch("./send-appointment.php", {
+          method: "POST",
+          body: data
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          // ✅ SUCCESS - Show success section
+          const formContainer = document.getElementById('appt-form-container');
+          const successContainer = document.getElementById('appt-success-container');
+
+          if (formContainer) formContainer.style.display = 'none';
+          if (successContainer) successContainer.style.display = 'block';
+
+          // Scroll to success message
+          successContainer?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        } else {
+          // ❌ SERVER ERROR
+          if (status) {
+            status.style.display = "block";
+            status.className = "error";
+            status.innerHTML = "Error: " + (result.message || "Failed to send");
+          }
+
+          btn.disabled = false;
+          btn.textContent = originalText;
+          btn.style.opacity = "1";
+        }
+
+      } catch (error) {
+        // ❌ NETWORK ERROR
+        if (status) {
+          status.style.display = "block";
+          status.className = "error";
+          status.innerHTML = "Network error. Please try again.";
+        }
+
+        btn.disabled = false;
+        btn.textContent = originalText;
+        btn.style.opacity = "1";
+      }
+    });
+  }
+});
