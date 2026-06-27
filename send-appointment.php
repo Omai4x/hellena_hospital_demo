@@ -28,6 +28,18 @@ function clean($data) {
     return htmlspecialchars(trim($data), ENT_QUOTES, 'UTF-8');
 }
 
+// ─────────────────────────────
+// HONEYPOT — silently drop bot submissions
+// (return success so bots don't learn the trap)
+// ─────────────────────────────
+if (!empty($_POST['website'])) {
+    echo json_encode([
+        'success' => true,
+        'message' => 'Appointment request sent successfully'
+    ]);
+    exit;
+}
+
 $first_name = isset($_POST['first_name']) ? clean($_POST['first_name']) : '';
 $last_name  = isset($_POST['last_name']) ? clean($_POST['last_name']) : '';
 $email      = isset($_POST['email']) ? trim($_POST['email']) : '';

@@ -8,7 +8,6 @@
     </div>
     <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-left">
-      <div class="hero-tag">Abia State's Premier Healthcare</div>
       <h1>Caring for Lives,<span>To Improve Quality of Life</span></h1>
       <p class="hero-sub">Hellena Hospital delivers world-class medical care in the heart of Aba, Abia State. From surgery and paediatrics to antenatal care, safe delivery, and full in-house diagnostics, our multi-storey facility brings every essential service together under one roof, staffed around the clock by a dedicated team that treats every patient like family.</p>
       <div class="hero-btns">
@@ -21,6 +20,10 @@
         <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Emergency Care</div></div>
         <div class="stat"><div class="stat-num" data-counter data-target="100" data-suffix="%">100%</div><div class="stat-label">Committed to Quality</div></div>
       </div>
+    </div>
+    <div class="hero-badge">
+      <strong>Hellena Hospital</strong>
+      <span><i class="fas fa-location-dot"></i> Aba, Abia State</span>
     </div>
     <div class="hero-scroll-hint">
       <div class="hs-line"></div>
@@ -84,6 +87,37 @@
           <div style="margin-top:2.2rem;display:flex;gap:.9rem;flex-wrap:wrap;">
             <button class="btn-gold" onclick="showPage('about')">Learn More</button>
             <button class="btn-ol-dark" onclick="showPage('contact')">Contact Us</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D BUILDING SHOWCASE -->
+  <section class="building-showcase">
+    <div class="container">
+      <div class="bs-grid">
+        <div class="bs-text">
+          <span class="section-label">Our Facility</span>
+          <h2 class="section-title">A Modern Hospital, <span>Built for Care</span></h2>
+          <div class="s-rule"></div>
+          <p>Our purpose-built, four-storey facility on Gas Line, Ogbor-Hill brings every department together under one roof, designed from the ground up for patient comfort, safety, and clinical excellence. Scroll to explore the home of Hellena Hospital.</p>
+          <ul class="bs-features">
+            <li><i class="fas fa-building"></i> Four-storey multi-department building</li>
+            <li><i class="fas fa-bed-pulse"></i> Operating theatre, maternity &amp; wards</li>
+            <li><i class="fas fa-flask-vial"></i> In-house laboratory &amp; diagnostics</li>
+            <li><i class="fas fa-square-parking"></i> Secure on-site parking</li>
+          </ul>
+          <button class="btn-gold" onclick="showPage('facilities')">Explore Our Facilities</button>
+        </div>
+
+        <div class="building3d" id="building3d">
+          <div class="building3d__stage">
+            <div class="building3d__card">
+              <img class="building3d__img" src="/images/building-3d.webp" alt="Hellena Hospital building, Aba, Abia State" loading="lazy">
+              <div class="building3d__badge"><i class="fas fa-location-dot"></i> Ogbor-Hill, Aba</div>
+              <div class="building3d__shine"></div>
+            </div>
           </div>
         </div>
       </div>

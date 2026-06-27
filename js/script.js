@@ -6,7 +6,24 @@
 ═══════════════════════════════════════════ */
 
 /* ── Page Navigation ── */
-function showPage(id) {
+const VALID_PAGES = ['home', 'about', 'services', 'facilities', 'patient', 'blog', 'emergency', 'contact', 'terms', 'privacy'];
+
+const PAGE_TITLES = {
+  home: 'Hellena Hospital – To Improve Quality of Life',
+  about: 'About Us – Hellena Hospital',
+  services: 'Our Services – Hellena Hospital',
+  facilities: 'Facilities – Hellena Hospital',
+  patient: 'Patient Information – Hellena Hospital',
+  blog: 'Health Tips – Hellena Hospital',
+  emergency: 'Emergency Care – Hellena Hospital',
+  contact: 'Contact & Appointments – Hellena Hospital',
+  terms: 'Terms & Conditions – Hellena Hospital',
+  privacy: 'Privacy Policy – Hellena Hospital'
+};
+
+function showPage(id, fromHash) {
+  if (!VALID_PAGES.includes(id)) id = 'home';
+
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   const page = document.getElementById('page-' + id);
   if (page) page.classList.add('active');
@@ -15,7 +32,51 @@ function showPage(id) {
   const navEl = document.getElementById('nav-' + id);
   if (navEl) navEl.classList.add('active');
 
+  // Keep the URL in sync so pages are shareable and the back button works
+  if (!fromHash && ('#' + id) !== window.location.hash) {
+    window.location.hash = id;
+  }
+  if (Object.prototype.hasOwnProperty.call(PAGE_TITLES, id)) {
+    document.title = PAGE_TITLES[id];
+  }
+
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ── Hash router: shareable URLs + working back/forward buttons ── */
+function routeFromHash() {
+  const id = (window.location.hash || '').replace(/^#/, '').trim();
+  if (!id) { showPage('home', true); return; }
+  if (VALID_PAGES.includes(id)) { showPage(id, true); }
+  // Otherwise it's an in-page anchor (e.g. #main-content) — let the browser handle it.
+}
+window.addEventListener('hashchange', routeFromHash);
+
+/* ── Accessibility: make onclick-driven elements keyboard operable ──
+   Adds role/tabindex and Enter/Space activation to clickable elements
+   that aren't native buttons. Safe to run after pages are injected. */
+function enhanceClickableA11y() {
+  document.querySelectorAll('[onclick]').forEach(el => {
+    const tag = el.tagName.toLowerCase();
+    if (tag === 'button') return;                 // already accessible
+    if (el.dataset.a11yReady) return;             // don't double-bind
+    el.dataset.a11yReady = '1';
+    if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        el.click();
+      }
+    });
+  });
+}
+window.enhanceClickableA11y = enhanceClickableA11y;
+
+/* ── Smooth scroll to a section within legal pages ── */
+function scrollToLegal(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 /* ── Burger Menu ──
@@ -218,6 +279,11 @@ document.addEventListener("DOMContentLoaded", function () {
           if (formContainer) formContainer.style.display = 'none';
           if (successContainer) successContainer.style.display = 'block';
 
+          // Analytics conversion event (no-op if analytics not loaded)
+          if (typeof gtag === 'function') {
+            gtag('event', 'appointment_request', { event_category: 'engagement' });
+          }
+
           // Scroll to success message
           successContainer?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
@@ -226,7 +292,7 @@ document.addEventListener("DOMContentLoaded", function () {
           if (status) {
             status.style.display = "block";
             status.className = "error";
-            status.innerHTML = "Error: " + (result.message || "Failed to send");
+            status.textContent = "Error: " + (result.message || "Failed to send");
           }
 
           btn.disabled = false;
@@ -239,7 +305,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (status) {
           status.style.display = "block";
           status.className = "error";
-          status.innerHTML = "Network error. Please try again.";
+          status.textContent = "Network error. Please try again.";
         }
 
         btn.disabled = false;

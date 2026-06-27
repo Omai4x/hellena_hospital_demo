@@ -439,6 +439,52 @@
   }
 
   /* ═══════════════════════════════════════════
+     11. 3-D BUILDING SHOWCASE (scroll-driven)
+         Building tilts/turns and stands upright
+         as it scrolls through the viewport.
+  ═══════════════════════════════════════════ */
+  function initBuilding3D() {
+    var wrap = document.getElementById('building3d');
+    if (!wrap) return;
+    var stage = wrap.querySelector('.building3d__stage');
+    if (!stage || noMotion) return;
+
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      var rect = wrap.getBoundingClientRect();
+      var vh   = window.innerHeight || document.documentElement.clientHeight;
+      if (rect.bottom < -80 || rect.top > vh + 80) return;   /* off-screen */
+
+      /* p: +1 when below centre, 0 at centre, -1 when above */
+      var elemC = rect.top + rect.height / 2;
+      var p = (elemC - vh / 2) / (vh / 2 + rect.height / 2);
+      p = Math.max(-1, Math.min(1, p));
+
+      var rx = (2 + Math.abs(p) * 9).toFixed(2);
+      var ry = (p * 18).toFixed(2);
+      var sc = (1 - Math.abs(p) * 0.07).toFixed(3);
+      var sh = (50 + p * 45).toFixed(0);
+
+      stage.style.setProperty('--rx', rx + 'deg');
+      stage.style.setProperty('--ry', ry + 'deg');
+      stage.style.setProperty('--sc', sc);
+      var shine = stage.querySelector('.building3d__shine') ||
+                  wrap.querySelector('.building3d__shine');
+      if (shine) shine.style.setProperty('--shine', sh + '%');
+    }
+
+    function onScroll() {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+  }
+
+  /* ═══════════════════════════════════════════
      PUBLIC  INIT
   ═══════════════════════════════════════════ */
   window.initAnimations = function () {
@@ -452,6 +498,7 @@
       initMagneticButtons();
       initParticleBurst();
       initHeadingReveal();
+      initBuilding3D();
     });
   };
 
