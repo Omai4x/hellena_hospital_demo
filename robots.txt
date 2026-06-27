@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Block server-side handler from being crawled
+Disallow: /send-appointment.php
+
+Sitemap: https://hellenahospital.com/sitemap.xml

@@ -2,6 +2,7 @@
      PATIENT INFO PAGE
 ══════════════════════════ -->
 <div class="page" id="page-patient">
+
   <div class="page-banner">
     <div class="container">
       <div class="breadcrumb"><a onclick="showPage('home')" class="breadcrumb-home">Home</a><span class="sep">›</span><span class="active">Patient Information</span></div>
@@ -10,6 +11,32 @@
       <p>Everything you need to know before, during, and after your visit to Hellena Hospital.</p>
     </div>
   </div>
+
+  <!-- Quick info cards -->
+  <div style="background:var(--cream);padding:2.5rem 0;border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="quick-cards">
+        <div class="quick-card">
+          <div class="qc-icon"><i class="fas fa-clock"></i></div>
+          <div><div class="qc-lbl">Hours</div><div class="qc-val">Open 24/7</div><div class="qc-sub">Every day of the year</div></div>
+        </div>
+        <div class="quick-card">
+          <div class="qc-icon"><i class="fas fa-calendar-check"></i></div>
+          <div><div class="qc-lbl">Appointments</div><div class="qc-val">Walk-in Welcome</div><div class="qc-sub">Or book in advance</div></div>
+        </div>
+        <div class="quick-card">
+          <div class="qc-icon"><i class="fas fa-credit-card"></i></div>
+          <div><div class="qc-lbl">Payment</div><div class="qc-val">Cash &amp; Transfer</div><div class="qc-sub">Insurance expanding</div></div>
+        </div>
+        <div class="quick-card">
+          <div class="qc-icon"><i class="fas fa-car"></i></div>
+          <div><div class="qc-lbl">Parking</div><div class="qc-val">On-site Available</div><div class="qc-sub">Secure compound</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabbed content -->
   <section style="background:var(--warm-white);">
     <div class="container">
       <div class="ptabs">
@@ -19,7 +46,10 @@
         <button class="ptab" onclick="switchTab(this,'tab-prepare')">Preparing for a Visit</button>
       </div>
 
+      <!-- FAQ -->
       <div class="ptab-content active" id="tab-faq" style="max-width:760px;">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:.4rem;color:var(--deep);">Frequently Asked Questions</h3>
+        <div class="s-rule" style="margin-bottom:1.8rem;"></div>
         <div class="acc"><div class="acc-hd" onclick="ta(this)">What are the hospital's opening hours? <span class="acc-icon">+</span></div><div class="acc-bd"><p>Hellena Hospital operates <strong>24 hours a day, 7 days a week</strong>, including public holidays. Scheduled outpatient clinics run 8:00 AM – 6:00 PM weekdays and 9:00 AM – 2:00 PM Saturdays.</p></div></div>
         <div class="acc"><div class="acc-hd" onclick="ta(this)">Do I need an appointment? <span class="acc-icon">+</span></div><div class="acc-bd"><p>Walk-in patients are welcome at any time. However, booking in advance is recommended to reduce waiting time. Call <strong>+2349164474223</strong> or <strong>+2348026269356</strong>.</p></div></div>
         <div class="acc"><div class="acc-hd" onclick="ta(this)">What should I bring on my first visit? <span class="acc-icon">+</span></div><div class="acc-bd"><p>Bring a valid ID, any previous medical records or test results, a list of current medications, and your health insurance card if applicable.</p></div></div>
@@ -29,22 +59,24 @@
         <div class="acc"><div class="acc-hd" onclick="ta(this)">Is parking available? <span class="acc-icon">+</span></div><div class="acc-bd"><p>Yes. Parking is available on the hospital premises at 60B Gas Line, Ohuru Isimiri. Our security team will direct you on arrival.</p></div></div>
       </div>
 
+      <!-- Admission -->
       <div class="ptab-content" id="tab-admission" style="max-width:700px;">
-        <h3 style="font-family:'Playfair Display',serif;font-size:1.45rem;margin-bottom:.45rem;">How Admission Works</h3>
-        <p style="color:var(--muted);margin-bottom:2.4rem;font-size:.9rem;">We aim to make the admission process as smooth and stress-free as possible.</p>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:.4rem;color:var(--deep);">How Admission Works</h3>
+        <div class="s-rule" style="margin-bottom:1.8rem;"></div>
         <div class="adm-steps">
           <div class="adm-step"><div class="adm-n">1</div><div><h4>Arrive at Reception</h4><p>Come to the front desk. Our staff will take your details and guide you through registration. Bring your ID and any relevant medical documents.</p></div></div>
           <div class="adm-step"><div class="adm-n">2</div><div><h4>Triage / Initial Assessment</h4><p>A nurse will assess your condition to determine priority of care. Emergency cases are seen immediately; routine cases are seen in order of arrival.</p></div></div>
-          <div class="adm-step"><div class="adm-n">3</div><div><h4>Doctor Consultation</h4><p>A qualified doctor will conduct a thorough examination and recommend the appropriate course of action — tests, medication, or admission.</p></div></div>
+          <div class="adm-step"><div class="adm-n">3</div><div><h4>Doctor Consultation</h4><p>A qualified doctor will conduct a thorough examination and recommend the appropriate course of action, tests, medication, or admission.</p></div></div>
           <div class="adm-step"><div class="adm-n">4</div><div><h4>Investigations (if required)</h4><p>If tests are needed, our in-house lab runs diagnostics. Results for most standard tests are available within the same visit.</p></div></div>
-          <div class="adm-step"><div class="adm-n">5</div><div><h4>Treatment & Ward Assignment</h4><p>If inpatient care is needed, you'll be assigned to the appropriate ward and a care plan initiated immediately.</p></div></div>
-          <div class="adm-step"><div class="adm-n">6</div><div><h4>Billing & Discharge</h4><p>Our billing team works with you transparently. Discharge planning begins early so you can transition home safely and confidently.</p></div></div>
+          <div class="adm-step"><div class="adm-n">5</div><div><h4>Treatment &amp; Ward Assignment</h4><p>If inpatient care is needed, you'll be assigned to the appropriate ward and a care plan initiated immediately.</p></div></div>
+          <div class="adm-step"><div class="adm-n">6</div><div><h4>Billing &amp; Discharge</h4><p>Our billing team works with you transparently. Discharge planning begins early so you can transition home safely and confidently.</p></div></div>
         </div>
       </div>
 
+      <!-- Rights -->
       <div class="ptab-content" id="tab-rights">
-        <h3 style="font-family:'Playfair Display',serif;font-size:1.45rem;margin-bottom:.45rem;">Your Rights as a Patient</h3>
-        <p style="color:var(--muted);margin-bottom:2.4rem;font-size:.9rem;">Hellena Hospital is committed to upholding the dignity and rights of every patient.</p>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:.4rem;color:var(--deep);">Your Rights as a Patient</h3>
+        <div class="s-rule" style="margin-bottom:1.8rem;"></div>
         <div class="rights-grid">
           <div class="right-card"><h4>Right to Respectful Care</h4><p>Receive care that is considerate and free from discrimination based on age, gender, tribe, religion, or socioeconomic status.</p></div>
           <div class="right-card"><h4>Right to Information</h4><p>Receive complete, understandable information about your diagnosis, treatment options, and prognosis to make informed decisions.</p></div>
@@ -55,9 +87,10 @@
         </div>
       </div>
 
+      <!-- Prepare -->
       <div class="ptab-content" id="tab-prepare" style="max-width:720px;">
-        <h3 style="font-family:'Playfair Display',serif;font-size:1.45rem;margin-bottom:.45rem;">Preparing for Your Visit</h3>
-        <p style="color:var(--muted);margin-bottom:2.4rem;font-size:.9rem;">A little preparation helps us give you the best possible care.</p>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:.4rem;color:var(--deep);">Preparing for Your Visit</h3>
+        <div class="s-rule" style="margin-bottom:1.8rem;"></div>
         <div class="acc"><div class="acc-hd" onclick="ta(this)">For a General Consultation <span class="acc-icon">+</span></div><div class="acc-bd"><p>Write down your symptoms, when they started, and any medications you currently take. Bring any previous test results or doctor's reports.</p></div></div>
         <div class="acc"><div class="acc-hd" onclick="ta(this)">For Laboratory Tests <span class="acc-icon">+</span></div><div class="acc-bd"><p>Some blood tests require fasting for 8–12 hours. Your referring doctor will specify if this applies. Drink plenty of water unless told otherwise.</p></div></div>
         <div class="acc"><div class="acc-hd" onclick="ta(this)">For Antenatal (ANC) Appointments <span class="acc-icon">+</span></div><div class="acc-bd"><p>Bring your ANC card if you have one. Wear comfortable clothing. A support person is welcome to accompany you.</p></div></div>
@@ -66,4 +99,22 @@
       </div>
     </div>
   </section>
+
+  <!-- Contact reminder -->
+  <div style="background:var(--cream);padding:2.8rem 0;border-top:1px solid var(--border);">
+    <div class="container">
+      <div class="contact-remind">
+        <div>
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--deep);margin-bottom:.35rem;">Still have questions?</h3>
+          <p style="color:var(--muted);font-size:.88rem;">Our team is happy to help. Call us or visit the hospital directly.</p>
+          <div class="contact-remind__phones">
+            <a href="tel:+2349164474223" class="cr-phone"><i class="fas fa-phone"></i> +234 916 447 4223</a>
+            <a href="tel:+2348026269356" class="cr-phone"><i class="fas fa-phone"></i> +234 802 626 9356</a>
+          </div>
+        </div>
+        <button class="btn-gold" onclick="showPage('contact')">Book an Appointment</button>
+      </div>
+    </div>
+  </div>
+
 </div>
