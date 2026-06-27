@@ -1,59 +1,90 @@
-<!-- ══════════════════════════
-     HOME PAGE
-══════════════════════════ -->
+<!-- HOME PAGE -->
 <div class="page active" id="page-home">
-  <section class="hero" style="padding:0;">
+
+  <!-- HERO -->
+  <section class="hero" style="padding-top:0;">
+    <div class="hero-right">
+      <img src="/images/heromain.webp" alt="Hellena Hospital, Aba, Abia State" loading="eager">
+    </div>
+    <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-left">
-      <div class="hero-tag">Abia State's Premier Healthcare</div>
-      <h1>Caring for Lives,<span>To Improve Quality of Life...</span></h1>
-      <p class="hero-sub">Hellena Hospital delivers world-class medical care in the heart of Aba — from surgery to paediatrics, ANC/delivery to full diagnostics, all under one roof.</p>
+      <h1>Caring for Lives,<span>To Improve Quality of Life</span></h1>
+      <p class="hero-sub">Hellena Hospital delivers world-class medical care in the heart of Aba, Abia State. From surgery and paediatrics to antenatal care, safe delivery, and full in-house diagnostics, our multi-storey facility brings every essential service together under one roof, staffed around the clock by a dedicated team that treats every patient like family.</p>
       <div class="hero-btns">
         <button class="btn-gold" onclick="showPage('services')">Our Services</button>
         <button class="btn-ol" onclick="showPage('contact')">Book Appointment</button>
+        <a href="tel:+2349164474223" class="btn-call"><i class="fas fa-phone"></i> Call Now</a>
       </div>
       <div class="hero-stats">
-        <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Medical Services</div></div>
+        <div class="stat"><div class="stat-num" data-counter data-target="10" data-suffix="+">10+</div><div class="stat-label">Medical Services</div></div>
         <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Emergency Care</div></div>
-        <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Committed to Quality</div></div>
+        <div class="stat"><div class="stat-num" data-counter data-target="100" data-suffix="%">100%</div><div class="stat-label">Committed to Quality</div></div>
       </div>
     </div>
-    <div class="hero-right">
-      <!-- 🖼️ IMAGE PLACEHOLDER: Hero Main Image -->
-      <img src="/images/heromain.webp" alt="Hellena Hospital" style="background:#ddd;display:flex;align-items:center;justify-content:center;color:#666;font-weight:bold;">
-      <div class="hero-badge"><strong>…To Improve Quality of Life</strong><span>Our Core Mission</span></div>
+    <div class="hero-badge">
+      <strong>Hellena Hospital</strong>
+      <span><i class="fas fa-location-dot"></i> Aba, Abia State</span>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="hs-line"></div>
+      <span>Scroll</span>
     </div>
   </section>
 
+  <!-- QUICK ACCESS -->
   <div class="quick-strip">
     <div class="container">
       <div class="qs-grid">
         <div class="qs-card" onclick="showPage('services')"><span class="qs-icon"><i class="fas fa-flask"></i></span><h4>Surgery</h4><p>All surgical types</p></div>
         <div class="qs-card" onclick="showPage('services')"><span class="qs-icon"><i class="fas fa-baby"></i></span><h4>Paediatrics</h4><p>Child healthcare</p></div>
-        <div class="qs-card" onclick="showPage('services')"><span class="qs-icon"><i class="fas fa-person-breastfeeding"></i></span><h4>ANC & Delivery</h4><p>Maternity services</p></div>
+        <div class="qs-card" onclick="showPage('services')"><span class="qs-icon"><i class="fas fa-person-breastfeeding"></i></span><h4>ANC &amp; Delivery</h4><p>Maternity services</p></div>
         <div class="qs-card" onclick="showPage('services')"><span class="qs-icon"><i class="fas fa-flask-vial"></i></span><h4>Laboratory</h4><p>Full diagnostics</p></div>
         <div class="qs-card" onclick="showPage('emergency')"><span class="qs-icon"><i class="fas fa-truck-medical"></i></span><h4>Emergency</h4><p>24/7 urgent care</p></div>
       </div>
     </div>
   </div>
 
+  <!-- WELCOME / INTRODUCTION -->
+  <section style="background:var(--warm-white);">
+    <div class="container">
+      <div class="sec-hd sec-hd--center">
+        <span class="section-label" style="justify-content:center;">Welcome to Hellena Hospital</span>
+        <h2 class="section-title">Compassionate Healthcare, <span>Close to Home</span></h2>
+        <div class="s-rule s-rule--center"></div>
+      </div>
+      <div style="max-width:820px;margin:0 auto;text-align:center;">
+        <p style="font-size:1.05rem;line-height:1.85;color:var(--deep);margin-bottom:1.3rem;">
+          For families across Aba and Abia State, finding quality medical care close to home should never be a struggle. Hellena Hospital was founded on a simple but powerful belief, that every person, regardless of background, deserves access to safe, modern, and compassionate healthcare. From the moment you step through our doors, our goal is to make you feel heard, cared for, and confident that you are in capable hands.
+        </p>
+        <p style="font-size:.98rem;line-height:1.85;color:var(--muted);margin-bottom:1.3rem;">
+          Located at 60B Gas Line, Ohuru Isimiri, Ogbor-Hill, our fully registered multi-storey hospital (RC: 9186581) is purpose-built to deliver a complete range of medical services without sending you across town. Whether you are coming in for a routine consultation, an antenatal check-up, a surgical procedure, a laboratory test, or an emergency in the middle of the night, our doors are open 24 hours a day, 7 days a week, including public holidays.
+        </p>
+        <p style="font-size:.98rem;line-height:1.85;color:var(--muted);">
+          What sets us apart is not only our modern equipment and clean, well-organised wards, but the people behind them. Our doctors, nurses, laboratory scientists, and support staff share one mission, to improve the quality of life of every patient and family we serve. We combine clinical excellence with genuine warmth, because we understand that good medicine is as much about how you are treated as it is about the treatment itself.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
   <section class="why">
     <div class="container">
       <div class="why-grid">
         <div class="why-img">
-          <!-- 🖼️ IMAGE PLACEHOLDER: Why Choose Us Section -->
-          <img src="/images/why-us.webp" alt="Hellena Hospital team" style="background:#ddd;display:flex;align-items:center;justify-content:center;color:#666;font-weight:bold;">
+          <img src="/images/why-us.webp" alt="Hellena Hospital facility">
           <div class="why-badge"><strong>RC</strong><span>9186581 · Fully Registered</span></div>
         </div>
         <div>
           <span class="section-label">Why Choose Us</span>
-          <h2 class="section-title">Healthcare You Can <span>Trust & Rely On</span></h2>
+          <h2 class="section-title">Healthcare You Can <span>Trust &amp; Rely On</span></h2>
+          <div class="s-rule"></div>
           <div class="why-points">
-            <div class="why-point"><div class="wcheck">✓</div><div><h4>Modern Multi-Storey Facility</h4><p>Purpose-built, multi-floor hospital equipped with modern medical infrastructure across every department.</p></div></div>
-            <div class="why-point"><div class="wcheck">✓</div><div><h4>Comprehensive Services Under One Roof</h4><p>Surgery, paediatrics, laboratory, ANC — every care you need is available without leaving the building.</p></div></div>
-            <div class="why-point"><div class="wcheck">✓</div><div><h4>Dedicated, Compassionate Staff</h4><p>Our team treats every patient with dignity, warmth, and clinical excellence at every interaction.</p></div></div>
-            <div class="why-point"><div class="wcheck">✓</div><div><h4>24-Hour Emergency Services</h4><p>Our emergency team is on standby around the clock, every single day of the year, without exception.</p></div></div>
+            <div class="why-point"><div class="wcheck">01</div><div><h4>Modern Multi-Storey Facility</h4><p>Purpose-built, multi-floor hospital equipped with modern medical infrastructure across every department.</p></div></div>
+            <div class="why-point"><div class="wcheck">02</div><div><h4>Comprehensive Services Under One Roof</h4><p>Surgery, paediatrics, laboratory, ANC, every care you need without leaving the building.</p></div></div>
+            <div class="why-point"><div class="wcheck">03</div><div><h4>Dedicated, Compassionate Staff</h4><p>Our team treats every patient with dignity, warmth, and clinical excellence at every interaction.</p></div></div>
+            <div class="why-point"><div class="wcheck">04</div><div><h4>24-Hour Emergency Services</h4><p>Our emergency team is on standby around the clock, every single day of the year.</p></div></div>
           </div>
-          <div style="margin-top:1.8rem;display:flex;gap:.9rem;">
+          <div style="margin-top:2.2rem;display:flex;gap:.9rem;flex-wrap:wrap;">
             <button class="btn-gold" onclick="showPage('about')">Learn More</button>
             <button class="btn-ol-dark" onclick="showPage('contact')">Contact Us</button>
           </div>
@@ -62,25 +93,103 @@
     </div>
   </section>
 
-  <section class="testimonials">
+  <!-- 3D BUILDING SHOWCASE -->
+  <section class="building-showcase">
     <div class="container">
-      <div style="text-align:center;max-width:500px;margin:0 auto;">
-        <span class="section-label" style="justify-content:center;">Patient Stories</span>
-        <h2 class="section-title">What Our <span>Patients Say</span></h2>
-      </div>
-      <div class="test-grid">
-        <div class="test-card"><div class="test-stars">★★★★★</div><p>"The care at Hellena Hospital was exceptional. From arrival, the nurses and doctors made me feel at ease. The facility is clean and well-equipped."</p><div class="test-author"><div class="test-av">A</div><div><strong>Adaeze Okonkwo</strong><span>Maternity Patient, Aba</span></div></div></div>
-        <div class="test-card"><div class="test-stars">★★★★★</div><p>"My son was admitted for a paediatric emergency and the team responded so quickly. The doctors were professional and the equipment was top-notch."</p><div class="test-author"><div class="test-av">C</div><div><strong>Chukwuemeka Eze</strong><span>Parent, Abia State</span></div></div></div>
-        <div class="test-card"><div class="test-stars">★★★★☆</div><p>"I came for laboratory tests and the process was smooth and fast. Results were accurate and the staff were very courteous. Highly recommend!"</p><div class="test-author"><div class="test-av">N</div><div><strong>Ngozi Amadi</strong><span>Lab Patient, Aba</span></div></div></div>
+      <div class="bs-grid">
+        <div class="bs-text">
+          <span class="section-label">Our Facility</span>
+          <h2 class="section-title">A Modern Hospital, <span>Built for Care</span></h2>
+          <div class="s-rule"></div>
+          <p>Our purpose-built, four-storey facility on Gas Line, Ogbor-Hill brings every department together under one roof, designed from the ground up for patient comfort, safety, and clinical excellence. Scroll to explore the home of Hellena Hospital.</p>
+          <ul class="bs-features">
+            <li><i class="fas fa-building"></i> Four-storey multi-department building</li>
+            <li><i class="fas fa-bed-pulse"></i> Operating theatre, maternity &amp; wards</li>
+            <li><i class="fas fa-flask-vial"></i> In-house laboratory &amp; diagnostics</li>
+            <li><i class="fas fa-square-parking"></i> Secure on-site parking</li>
+          </ul>
+          <button class="btn-gold" onclick="showPage('facilities')">Explore Our Facilities</button>
+        </div>
+
+        <div class="building3d" id="building3d">
+          <div class="building3d__stage">
+            <div class="building3d__card">
+              <img class="building3d__img" src="/images/building-3d.webp" alt="Hellena Hospital building, Aba, Abia State" loading="lazy">
+              <div class="building3d__badge"><i class="fas fa-location-dot"></i> Ogbor-Hill, Aba</div>
+              <div class="building3d__shine"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- SERVICES PREVIEW -->
+  <section style="background:var(--bg);">
+    <div class="container">
+      <div class="sec-hd sec-hd--center">
+        <span class="section-label" style="justify-content:center;">What We Offer</span>
+        <h2 class="section-title">Specialist <span>Medical Services</span></h2>
+        <div class="s-rule s-rule--center"></div>
+      </div>
+      <div class="srv-grid">
+        <div class="srv-card">
+          <div class="srv-top"><span class="srv-ico"><i class="fas fa-flask"></i></span><h3>Surgery of All Types</h3></div>
+          <div class="srv-body"><p>Fully equipped operating theatres and a skilled surgical team handling the full spectrum of procedures.</p><ul class="srv-features"><li>General &amp; specialised surgery</li><li>Minor &amp; major procedures</li><li>Emergency surgery</li><li>Post-operative care</li></ul></div>
+        </div>
+        <div class="srv-card">
+          <div class="srv-top"><span class="srv-ico"><i class="fas fa-baby"></i></span><h3>Paediatric Care</h3></div>
+          <div class="srv-body"><p>Specialist healthcare for infants, children, and adolescents in a child-friendly environment.</p><ul class="srv-features"><li>Neonatal &amp; infant care</li><li>Childhood illness treatment</li><li>Developmental assessments</li><li>Paediatric emergencies</li></ul></div>
+        </div>
+        <div class="srv-card">
+          <div class="srv-top"><span class="srv-ico"><i class="fas fa-person-breastfeeding"></i></span><h3>ANC &amp; Delivery</h3></div>
+          <div class="srv-body"><p>Complete antenatal care, safe childbirth, and postnatal support in a dedicated maternity unit.</p><ul class="srv-features"><li>Antenatal check-ups</li><li>Assisted &amp; normal delivery</li><li>Neonatal incubator care</li><li>Postnatal follow-up</li></ul></div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:3rem;">
+        <button class="btn-gold" onclick="showPage('services')">View All Services</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" style="background:var(--bg-2);">
+    <div class="container">
+      <div class="sec-hd sec-hd--center">
+        <span class="section-label" style="justify-content:center;">Patient Stories</span>
+        <h2 class="section-title">What Our <span>Patients Say</span></h2>
+        <div class="s-rule s-rule--center"></div>
+      </div>
+      <div class="test-grid">
+        <div class="test-card">
+          <div class="test-stars">★★★★★</div>
+          <p>"The care at Hellena Hospital was exceptional. From arrival, the nurses and doctors made me feel at ease. The facility is clean and well-equipped."</p>
+          <div class="test-author"><div class="test-av">A</div><div><strong>Adaeze Okonkwo</strong><span>Maternity Patient, Aba</span></div></div>
+        </div>
+        <div class="test-card">
+          <div class="test-stars">★★★★★</div>
+          <p>"My son was admitted for a paediatric emergency and the team responded so quickly. The doctors were professional and the equipment was top-notch."</p>
+          <div class="test-author"><div class="test-av">C</div><div><strong>Chukwuemeka Eze</strong><span>Parent, Abia State</span></div></div>
+        </div>
+        <div class="test-card">
+          <div class="test-stars">★★★★☆</div>
+          <p>"I came for laboratory tests and the process was smooth and fast. Results were accurate and the staff were very courteous. Highly recommend!"</p>
+          <div class="test-author"><div class="test-av">N</div><div><strong>Ngozi Amadi</strong><span>Lab Patient, Aba</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
   <div class="cta-banner">
     <div class="container">
       <h2>Need Medical Attention? <em style="color:var(--gold);font-style:normal;">We're Here.</em></h2>
       <p>Walk in, call ahead, or book an appointment. Our team is ready 24 hours a day, 7 days a week.</p>
-      <div class="cta-btns"><button class="btn-gold" onclick="showPage('contact')">Book an Appointment</button><button class="btn-ol" onclick="showPage('emergency')">Emergency Contacts</button></div>
+      <div class="cta-btns">
+        <button class="btn-gold" onclick="showPage('contact')">Book an Appointment</button>
+        <button class="btn-ol" onclick="showPage('emergency')">Emergency Contacts</button>
+      </div>
     </div>
   </div>
+
 </div>
