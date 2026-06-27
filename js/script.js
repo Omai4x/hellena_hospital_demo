@@ -21,13 +21,29 @@ const PAGE_TITLES = {
   privacy: 'Privacy Policy – Hellena Hospital'
 };
 
+function prefersReducedMotion() {
+  return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+// Reveal the incoming page with an enter animation
+function activatePage(next) {
+  document.querySelectorAll('.page').forEach(p => {
+    if (p !== next) p.classList.remove('active', 'is-entering', 'is-leaving');
+  });
+  next.classList.add('active');
+  next.classList.remove('is-leaving', 'is-entering');
+  // Force reflow so the enter animation restarts on every navigation
+  void next.offsetWidth;
+  next.classList.add('is-entering');
+  next.addEventListener('animationend', () => next.classList.remove('is-entering'), { once: true });
+}
+
 function showPage(id, fromHash) {
   if (!VALID_PAGES.includes(id)) id = 'home';
+  const next = document.getElementById('page-' + id);
+  if (!next) return;
 
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  const page = document.getElementById('page-' + id);
-  if (page) page.classList.add('active');
-
+  // Nav highlight
   document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
   const navEl = document.getElementById('nav-' + id);
   if (navEl) navEl.classList.add('active');
@@ -40,7 +56,29 @@ function showPage(id, fromHash) {
     document.title = PAGE_TITLES[id];
   }
 
+  const current = document.querySelector('.page.active');
+
+  // Same page (or first load / reduced motion): swap without an exit animation
+  if (!current || current === next || prefersReducedMotion()) {
+    if (current && current !== next) current.classList.remove('active', 'is-leaving', 'is-entering');
+    activatePage(next);
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    return;
+  }
+
+  // Smooth cross-transition: fade the current page out, then reveal the next
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  current.classList.add('is-leaving');
+
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    current.classList.remove('active', 'is-leaving');
+    activatePage(next);
+  };
+  current.addEventListener('animationend', finish, { once: true });
+  setTimeout(finish, 240); // safety fallback if animationend doesn't fire
 }
 
 /* ── Hash router: shareable URLs + working back/forward buttons ── */

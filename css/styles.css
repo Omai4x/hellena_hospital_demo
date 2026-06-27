@@ -90,9 +90,24 @@ strong{font-weight:700}
 .loading-logo{width:110px;height:110px;animation:pulse 1.6s ease-in-out infinite;margin:0 auto}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(1.06)}}
 
-/* ── PAGE TRANSITIONS (3-D lift) ── */
-.page{display:none;animation:fadeIn .28s ease both}
+/* ── PAGE TRANSITIONS (fade + lift cross-transition) ── */
+.page{display:none}
 .page.active{display:block}
+.page.is-entering{animation:pageEnter .42s cubic-bezier(.22,.61,.36,1) both;will-change:opacity,transform}
+.page.is-leaving{animation:pageLeave .18s ease both;will-change:opacity,transform}
+@keyframes pageEnter{
+  from{opacity:0;transform:translateY(16px)}
+  to  {opacity:1;transform:none}
+}
+@keyframes pageLeave{
+  from{opacity:1;transform:none}
+  to  {opacity:0;transform:translateY(-8px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .page.is-entering,.page.is-leaving{animation:none}
+}
+
+/* Legacy fade helper kept for elements that reference it */
 @keyframes fadeIn{
   from{opacity:0;transform:translateY(6px)}
   to  {opacity:1;transform:none}
