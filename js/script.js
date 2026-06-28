@@ -283,73 +283,73 @@ function resetAppointmentForm() {
 }
 
 /* ── AJAX Appointment Form Submission ── */
-document.addEventListener("DOMContentLoaded", function () {
-  const form = document.getElementById("appointment-form");
+/* Pages are injected dynamically after DOMContentLoaded, so we delegate the
+   submit event on document rather than binding to the form directly. */
+document.addEventListener("submit", async function (event) {
+  const form = event.target;
+  if (!form || form.id !== "appointment-form") return;
+
   const btn = document.getElementById("form-submit-btn");
   const status = document.getElementById("form-status-message");
 
-  if (form) {
-    form.addEventListener("submit", async function (event) {
-      event.preventDefault();
+  event.preventDefault();
 
-      const originalText = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = "Sending Request...";
-      btn.style.opacity = "0.7";
+  const originalText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Sending Request...";
+  btn.style.opacity = "0.7";
 
-      if (status) status.style.display = "none";
+  if (status) status.style.display = "none";
 
-      const data = new FormData(form);
+  const data = new FormData(form);
 
-      try {
-        const response = await fetch("./send-appointment.php", {
-          method: "POST",
-          body: data
-        });
-
-        const result = await response.json();
-
-        if (result.success) {
-          // ✅ SUCCESS - Show success section
-          const formContainer = document.getElementById('appt-form-container');
-          const successContainer = document.getElementById('appt-success-container');
-
-          if (formContainer) formContainer.style.display = 'none';
-          if (successContainer) successContainer.style.display = 'block';
-
-          // Analytics conversion event (no-op if analytics not loaded)
-          if (typeof gtag === 'function') {
-            gtag('event', 'appointment_request', { event_category: 'engagement' });
-          }
-
-          // Scroll to success message
-          successContainer?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-        } else {
-          // ❌ SERVER ERROR
-          if (status) {
-            status.style.display = "block";
-            status.className = "error";
-            status.textContent = "Error: " + (result.message || "Failed to send");
-          }
-
-          btn.disabled = false;
-          btn.textContent = originalText;
-          btn.style.opacity = "1";
-        }
-
-      } catch (error) {
-        // ❌ NETWORK ERROR
-        if (status) {
-          status.style.display = "block";
-          status.className = "error";
-          status.textContent = "Network error. Please try again.";
-        }
-
-        btn.disabled = false;
-        btn.textContent = originalText;
-        btn.style.opacity = "1";
-      }
+  try {
+    const response = await fetch("./send-appointment.php", {
+      method: "POST",
+      body: data
     });
+
+    const result = await response.json();
+
+    if (result.success) {
+      // ✅ SUCCESS - Show success section
+      const formContainer = document.getElementById('appt-form-container');
+      const successContainer = document.getElementById('appt-success-container');
+
+      if (formContainer) formContainer.style.display = 'none';
+      if (successContainer) successContainer.style.display = 'block';
+
+      // Analytics conversion event (no-op if analytics not loaded)
+      if (typeof gtag === 'function') {
+        gtag('event', 'appointment_request', { event_category: 'engagement' });
+      }
+
+      // Scroll to success message
+      successContainer?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    } else {
+      // ❌ SERVER ERROR
+      if (status) {
+        status.style.display = "block";
+        status.className = "error";
+        status.textContent = "Error: " + (result.message || "Failed to send");
+      }
+
+      btn.disabled = false;
+      btn.textContent = originalText;
+      btn.style.opacity = "1";
+    }
+
+  } catch (error) {
+    // ❌ NETWORK ERROR
+    if (status) {
+      status.style.display = "block";
+      status.className = "error";
+      status.textContent = "Network error. Please try again.";
+    }
+
+    btn.disabled = false;
+    btn.textContent = originalText;
+    btn.style.opacity = "1";
   }
 });
