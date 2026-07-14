@@ -1,0 +1,51 @@
+# ============================================================================
+#  Hellena Hospital — security headers
+#  Fixes the missing headers reported by securityheaders.com (grade F).
+#  cPanel/shared hosting runs Apache behind nginx (EA-Nginx); Apache reads
+#  this file via mod_headers and nginx passes the headers through.
+# ============================================================================
+
+<IfModule mod_headers.c>
+
+    # --- HSTS: force HTTPS for 1 year -------------------------------------
+    # NOTE: includeSubDomains also forces portal.hellenahospital.com to HTTPS.
+    # Confirm that subdomain serves valid HTTPS before deploying, or remove
+    # "; includeSubDomains". Do NOT add "preload" until you're certain.
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+    # --- Stop MIME-type sniffing ------------------------------------------
+    Header always set X-Content-Type-Options "nosniff"
+
+    # --- Clickjacking protection ------------------------------------------
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    # --- Limit referrer leakage -------------------------------------------
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # --- Restrict powerful browser features -------------------------------
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
+
+    # --- Content Security Policy ------------------------------------------
+    # Allowlisted to exactly the third parties this site uses:
+    #   Google Fonts (fonts.googleapis.com / fonts.gstatic.com)
+    #   cdnjs         (Font Awesome, three.js)
+    #   Google Tag Manager + GA4
+    #   Google Maps embed (iframe on the contact page)
+    # 'unsafe-inline' is required because the pages use 104 inline onclick
+    # handlers, 124 inline style="" attributes, and inline <script> blocks.
+    # To tighten this to a nonce-based policy later, those must be moved out
+    # into js/script.js and css/styles.css first.
+    Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdnjs.cloudflare.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://maps.google.com https://www.google.com; upgrade-insecure-requests"
+
+    # --- Trim software-version disclosure ---------------------------------
+    # Removes the PHP "X-Powered-By" header. The nginx "Server" header is
+    # added by the web server after Apache, so it usually can't be unset from
+    # .htaccess — ask your host to set `server_tokens off;` in nginx for that.
+    Header always unset X-Powered-By
+
+</IfModule>
+
+# Belt-and-braces: also drop X-Powered-By at the PHP layer.
+<IfModule mod_php.c>
+    php_flag expose_php off
+</IfModule>
